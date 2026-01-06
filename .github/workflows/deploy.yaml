@@ -1,5 +1,5 @@
 name: Deploy
-run-name: Deploy to ${{ inputs.environment || 'dev' }}
+run-name: Deploy to ${{ inputs.environment || 'dev' }} (${{ inputs.trace_id }})
 
 on:
   workflow_dispatch:
@@ -13,6 +13,9 @@ on:
           - dev
           - staging
           - prod
+      trace_id:
+        required: true
+        type: string
 
 jobs:
   deployment-emulation:
